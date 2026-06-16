@@ -88,9 +88,10 @@ public sealed class MainForm : Form
         Label instruction = CreateLabel("Введите дату рождения в формате ДД.ММ.ГГГГ:", 500, 34);
         MaskedTextBox dateBox = new()
         {
-            Mask = "00.00.0000",
+            Mask = @"00\.00\.0000",
             Width = 180,
             Font = BuildFont(FontStyle.Regular),
+            PromptChar = '_',
             TextAlign = HorizontalAlignment.Center
         };
 
@@ -100,8 +101,10 @@ public sealed class MainForm : Form
 
         calculateButton.Click += (_, _) =>
         {
-            if (!DateTime.TryParseExact(
-                    dateBox.Text,
+            string enteredDate = dateBox.Text.Replace(',', '.');
+            if (!dateBox.MaskCompleted ||
+                !DateTime.TryParseExact(
+                    enteredDate,
                     "dd.MM.yyyy",
                     CultureInfo.GetCultureInfo("ru-RU"),
                     DateTimeStyles.None,
@@ -124,12 +127,12 @@ public sealed class MainForm : Form
             }
         };
 
+        content.Controls.Add(CreateBackButton());
         content.Controls.Add(instruction);
         content.Controls.Add(dateBox);
         content.Controls.Add(calculateButton);
         content.Controls.Add(image);
         content.Controls.Add(result);
-        content.Controls.Add(CreateBackButton());
 
         ApplyTheme();
     }
@@ -157,6 +160,7 @@ public sealed class MainForm : Form
             ShowSettingsMode();
         };
 
+        content.Controls.Add(CreateBackButton());
         content.Controls.Add(CreateLabel("Цветовая тема:", 300, 32));
         content.Controls.Add(themeBox);
         content.Controls.Add(CreateLabel("Гарнитура шрифта:", 300, 32));
@@ -164,7 +168,6 @@ public sealed class MainForm : Form
         content.Controls.Add(CreateLabel("Размер шрифта:", 300, 32));
         content.Controls.Add(sizeBox);
         content.Controls.Add(applyButton);
-        content.Controls.Add(CreateBackButton());
 
         ApplyTheme();
     }
@@ -214,10 +217,10 @@ public sealed class MainForm : Form
             RenderSlide();
         };
 
+        content.Controls.Add(navigation);
         content.Controls.Add(image);
         content.Controls.Add(title);
         content.Controls.Add(description);
-        content.Controls.Add(navigation);
         RenderSlide();
         ApplyTheme();
     }
@@ -290,19 +293,19 @@ public sealed class MainForm : Form
         };
         nextButton.Click += (_, _) => BuildQuestion();
 
+        content.Controls.Add(CreateBackButton());
         content.Controls.Add(score);
         content.Controls.Add(prompt);
         content.Controls.Add(answers);
         content.Controls.Add(answerButton);
         content.Controls.Add(nextButton);
-        content.Controls.Add(CreateBackButton());
         BuildQuestion();
     }
 
     private void ShowAdminMode()
     {
         Controls.Clear();
-        Panel page = CreatePage("Панель администратора");
+        Panel page = CreateFillPage("Панель администратора");
         TableLayoutPanel layout = new()
         {
             Dock = DockStyle.Fill,
@@ -492,6 +495,35 @@ public sealed class MainForm : Form
             WrapContents = false,
             AutoScroll = true,
             Padding = new Padding(32, 24, 32, 24)
+        };
+        page.Controls.Add(content);
+        content.BringToFront();
+        return content;
+    }
+
+    private Panel CreateFillPage(string title)
+    {
+        Panel page = new()
+        {
+            Dock = DockStyle.Fill,
+            Padding = new Padding(28)
+        };
+        Controls.Add(page);
+
+        Label header = new()
+        {
+            Text = title,
+            Dock = DockStyle.Top,
+            Height = 64,
+            Font = BuildFont(FontStyle.Bold, 8),
+            TextAlign = ContentAlignment.MiddleCenter
+        };
+        page.Controls.Add(header);
+
+        Panel content = new()
+        {
+            Dock = DockStyle.Fill,
+            Padding = new Padding(16)
         };
         page.Controls.Add(content);
         content.BringToFront();
