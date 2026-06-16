@@ -1,0 +1,30 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ZodiacQuiz.Core", "src\ZodiacQuiz.Core\ZodiacQuiz.Core.csproj", "{333D775A-BD44-4BA0-B0DD-C2A1442ACD40}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ZodiacQuiz.WinForms", "src\ZodiacQuiz.WinForms\ZodiacQuiz.WinForms.csproj", "{63BC450E-C9E7-4CBD-9982-6D322CB497D9}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ZodiacQuiz.Tests", "tests\ZodiacQuiz.Tests\ZodiacQuiz.Tests.csproj", "{15A8C70C-EE36-4D5B-B620-D4B262BFB57E}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{333D775A-BD44-4BA0-B0DD-C2A1442ACD40}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{333D775A-BD44-4BA0-B0DD-C2A1442ACD40}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{333D775A-BD44-4BA0-B0DD-C2A1442ACD40}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{333D775A-BD44-4BA0-B0DD-C2A1442ACD40}.Release|Any CPU.Build.0 = Release|Any CPU
+		{63BC450E-C9E7-4CBD-9982-6D322CB497D9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{63BC450E-C9E7-4CBD-9982-6D322CB497D9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{63BC450E-C9E7-4CBD-9982-6D322CB497D9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{63BC450E-C9E7-4CBD-9982-6D322CB497D9}.Release|Any CPU.Build.0 = Release|Any CPU
+		{15A8C70C-EE36-4D5B-B620-D4B262BFB57E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{15A8C70C-EE36-4D5B-B620-D4B262BFB57E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{15A8C70C-EE36-4D5B-B620-D4B262BFB57E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{15A8C70C-EE36-4D5B-B620-D4B262BFB57E}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
